@@ -46,14 +46,14 @@ const NoteSystem = () => {
 
   return (
     <div className="note-system-container">
-      <div>
-        <div className="note-text-container">
-          <a>
-            This section is where your notes will be.
-            On the left, you write your notes and on the right, you delete them, so be careful where you write them.
-          </a>
+      <div className="note-text-container">
+        <div className="note-section-text">
+          <h2>Write your notes here!</h2>
+          <a>This is where you will write and complete your notes and tasks.</a>
+          <a>On the left, you write your notes and on the right, you delete them, so be careful where you write them.</a>
         </div>
       </div>
+      <section />
       <div className="task-grid">
         <div className="task-container">
           <form>
@@ -68,7 +68,7 @@ const NoteSystem = () => {
                 <a>+</a>
               </button>
             </div>
-            <div className="noteList">
+            <div>
               <ul>
               {notes.map((item, index) => (
                 <li key={item.id || index}>
@@ -79,6 +79,7 @@ const NoteSystem = () => {
             </div>
           </form>
         </div>
+        <section className="horizontal-sec"/>
         <div className="task-container">
           <form>
             <div className="top-bar">
@@ -92,7 +93,7 @@ const NoteSystem = () => {
                 <a>+</a>
               </button>
             </div>
-            <div className="noteList">
+            <div>
               <ul>
               {notes.map((item, index) => (
                 <li key={item.id || index}>
