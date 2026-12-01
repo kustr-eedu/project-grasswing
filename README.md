@@ -1,6 +1,6 @@
 # CAMPINAS REVISITED
 
-Experience the best of your digital life
+Experience the best of your digital life with Campinas Revisited!
 
 ![Startpage.png](/src/assets/startpage.png)
 
