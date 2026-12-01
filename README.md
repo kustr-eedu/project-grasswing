@@ -28,5 +28,18 @@ The note system serves to remind users of their necessities over the days, with 
 
 Simple, yet effective, the weather on Campinas Revisited is always available on the navigation bar on the left side, so you never miss the temperature at your current time!
 
+## DEPENDENCIES
+
+To run the project on your local device, you need to have the following dependencies:
+
+> - React Router Dom
+> - Axios
+> - Concurrently
+> - Cors
+
+In the case of the server, PSQL-related dependencies aren't required if you're using SQLserver or MySQL.
+
+
+
 
 
