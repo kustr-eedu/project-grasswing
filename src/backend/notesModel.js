@@ -34,7 +34,7 @@ const getNotes = async () => {
 const deleteNotes = (id) => {
   try {
     return new Promise(function (resolve, reject) {
-      pool.query(`DELETE FROM notes where id = $1;`, (error, results) => {
+      pool.query(`DELETE FROM notes where id = $1;`, [id], (error, results) => {
         if (error) {
           reject(error);
         }
@@ -74,7 +74,7 @@ const updateNotes = (id, body) => {
   try {
     const { note } = body;
     return new Promise(function (resolve, reject) {
-      pool.query(`UPDATE notes SET note $1 WHERE id = $2 RETURNING *;`, [note, id], (error, results) => {
+      pool.query(`UPDATE notes SET note = $1 WHERE id = $2 RETURNING *;`, [note, id], (error, results) => {
         if (error) {
           reject(error);
         }

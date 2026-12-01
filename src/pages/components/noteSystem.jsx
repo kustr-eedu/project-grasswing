@@ -6,6 +6,7 @@ const NoteSystem = () => {
 
   const [notes, setNotes] = useState([]);
   const [text, setText] = useState("");
+  const [string, setString] = useState("");
 
   const getNotes = async () => {
     try {
@@ -29,34 +30,80 @@ const NoteSystem = () => {
     }
   };
 
+  const deleteNotes = async () => {
+    try {
+      await axios.delete(`http://localhost:3001/delete/${string}`);
+      setString("");
+      getNotes();;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     getNotes();
   }, []);
 
   return (
-    <div className="task-creator">
-      <form>
-        <div className="top-bar">
-          <input
-            type="text"
-            placeholder="Feel like creating a note?"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-          />
-          <button className="onSubmitButton" type="button" onClick={createNotes}>
-            <a>+</a>
-          </button>
+    <div className="note-system-container">
+      <div>
+        <div className="note-text-container">
+          <a>
+            This section is where your notes will be.
+            On the left, you write your notes and on the right, you delete them, so be careful where you write them.
+          </a>
         </div>
-        <div className="noteList">
-          <ul>
-          {notes.map((item, index) => (
-            <li key={item.id || index}>
-             {typeof item === "object" ? item.notes : item}
-            </li>
-          )) }
-          </ul>
+      </div>
+      <div className="task-grid">
+        <div className="task-container">
+          <form>
+            <div className="top-bar">
+              <input
+                type="text"
+                placeholder="Feel like creating a note?"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+              />
+              <button className="onSubmitButton" type="button" onClick={createNotes}>
+                <a>+</a>
+              </button>
+            </div>
+            <div className="noteList">
+              <ul>
+              {notes.map((item, index) => (
+                <li key={item.id || index}>
+                 {typeof item === "object" ? item.notes : item}
+                </li>
+              )) }
+              </ul>
+            </div>
+          </form>
         </div>
-      </form>
+        <div className="task-container">
+          <form>
+            <div className="top-bar">
+              <input
+                type="text"
+                placeholder="Done with the note? Delete it here"
+                value={string}
+                onChange={(e) => setString(e.target.value)}
+              />
+              <button className="onSubmitButton" type="button" onClick={deleteNotes}>
+                <a>+</a>
+              </button>
+            </div>
+            <div className="noteList">
+              <ul>
+              {notes.map((item, index) => (
+                <li key={item.id || index}>
+                 {typeof item === "object" ? item.notes : item}
+                </li>
+              )) }
+              </ul>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   );
 };

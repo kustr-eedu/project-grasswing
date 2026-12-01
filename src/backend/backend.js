@@ -5,7 +5,7 @@ import notes_Modules from './notesModel.js'
 const app = express();
 
 app.use(express.json());
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(cors());
 
 app.get('/',async (req, res) => {
   try {
@@ -31,7 +31,7 @@ app.post('/create', async (req, res) => {
   }
 })
 
-app.delete('/delete:id', async (req, res) => {
+app.delete('/delete/:id', async (req, res) => {
   try {
     const response = await notes_Modules.deleteNotes(req.params.id)
     res.status(200).send(response);

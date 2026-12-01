@@ -11,15 +11,13 @@ a {
     justify-content: center;
     box-sizing: border-box;
     position: fixed;
-    border-bottom-left-radius: 0.09in;
-    border-bottom-right-radius: 0.09in;
     border-width: 0.011in;
     border-style: solid;
     border-color: rgba(73, 73, 73, 0.24);
     width: 2in;
     height: 100%;
     box-shadow: 1px 10px 5px rgba(13, 13, 13, 0.5);
-    background-color: rgba(21, 20, 20, 0.8);
+    background-color: rgb(21, 20, 20);
 }
 
 .logo {

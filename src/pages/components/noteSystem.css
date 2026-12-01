@@ -1,8 +1,9 @@
-.task-creator {
+.task-container {
     margin-left: auto;
     margin-right: auto;
-    width: 40rem;
-    height: 3in;
+    width: 15rem;
+    height: auto;
+    min-height: 4in;
     display: flex;
     flex-direction: column;
     background-color: rgba(23, 44, 35, 0.5);
@@ -13,10 +14,31 @@
     color: rgba(242, 242, 242, 1);
 }
 
+.note-system-container {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+
+}
+
+.note-text-container {
+    color: rgba(242, 242, 242, 1);
+    height: 1in;
+    width: 1in;
+
+}
+
+.task-grid {
+    width: 50%;
+    gap: 0.5in;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+}
+
 .top-bar {
     display: flex;
     flex-direction: row;
-    gap: 0.04in
 
 }
 
